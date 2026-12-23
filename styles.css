@@ -253,6 +253,24 @@ h3 {
   color: var(--muted);
 }
 
+.benefit-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  margin: 14px 0 0;
+  list-style: none;
+}
+
+.benefit-pills li {
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(217, 30, 24, 0.08);
+  color: var(--red);
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
 .hero-ctas {
   display: flex;
   flex-wrap: wrap;
@@ -687,14 +705,26 @@ tbody th {
   min-height: 1.4em;
   margin: 12px 0 8px;
   font-weight: 700;
+  scroll-margin-top: calc(var(--header) + 16px);
+  scroll-margin-bottom: 24px;
+}
+
+.form-status.is-success,
+.form-status.is-error {
+  padding: 12px 14px;
+  border-radius: 12px;
 }
 
 .form-status.is-success {
   color: #166534;
+  background: #ecfdf3;
+  border: 1px solid #bbf7d0;
 }
 
 .form-status.is-error {
   color: var(--red);
+  background: #fef2f2;
+  border: 1px solid #fecaca;
 }
 
 .form-fallback {

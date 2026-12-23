@@ -201,6 +201,13 @@
     formStatus.textContent = message || "";
     formStatus.classList.remove("is-success", "is-error");
     if (kind) formStatus.classList.add(kind);
+    if (message) {
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      formStatus.scrollIntoView({
+        behavior: reduceMotion ? "auto" : "smooth",
+        block: "nearest"
+      });
+    }
   }
 
   function randomInt(min, max) {
@@ -268,7 +275,6 @@
     const elapsed = Date.now() - PAGE_LOADED_AT;
     if (elapsed < MIN_FILL_MS) {
       setFormStatus("Please take a moment to review your inquiry, then submit again.", "is-error");
-      refreshHumanCheck();
       return;
     }
 
@@ -276,7 +282,6 @@
     if (lastSubmitAt() && sinceLast < RATE_LIMIT_MS) {
       const waitSeconds = Math.ceil((RATE_LIMIT_MS - sinceLast) / 1000);
       setFormStatus("Please wait " + waitSeconds + " seconds before sending another inquiry.", "is-error");
-      refreshHumanCheck();
       return;
     }
 
@@ -291,31 +296,26 @@
 
     if (!name) {
       setFormStatus("Please enter your full name.", "is-error");
-      refreshHumanCheck();
       return;
     }
 
     if (!EMAIL_PATTERN.test(email)) {
       setFormStatus("Please enter a valid email address.", "is-error");
-      refreshHumanCheck();
       return;
     }
 
     if (!isValidPhone(phone)) {
       setFormStatus("Please enter a valid phone number, or leave that field blank.", "is-error");
-      refreshHumanCheck();
       return;
     }
 
-    if (message.length < 10) {
-      setFormStatus("Please include a project message of at least 10 characters.", "is-error");
-      refreshHumanCheck();
+    if (message.length < 3) {
+      setFormStatus("Please include a project message of at least 3 characters.", "is-error");
       return;
     }
 
     if (countUrls(message) > 2) {
       setFormStatus("Please remove extra links from your message and try again.", "is-error");
-      refreshHumanCheck();
       return;
     }
 
@@ -349,7 +349,6 @@
       showSuccess();
     } catch (error) {
       setFormStatus("We could not send your inquiry just now. Please try again, or use the Google Forms link below.", "is-error");
-      refreshHumanCheck();
     } finally {
       isSubmitting = false;
       inquirySubmit.disabled = false;

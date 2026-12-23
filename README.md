@@ -26,6 +26,7 @@ Then visit `http://localhost:8080`.
 The inquiry form posts to the Alpine Forge Google Form and includes client-side spam checks. A Google Forms fallback link is shown under the submit button.
 
 - Email: alpine@alpineforge.us
-- Phone: (609) 505-7170
-- Address: 1641 Marlton Pike E, Unit 230, Cherry Hill, NJ 08034, USA
+- Phone: (844) 549-5538
+- Address: 82 Winter Sport Lane, Williston, VT 05495, USA
+- Mailing: PO Box 80, Williston, VT 05495
 - Google Form: https://docs.google.com/forms/d/e/1FAIpQLSe7QdVztyZdtsSluemJMc7SLQ7APVPrFzLWKs6b-g2p8GrQ0g/viewform
