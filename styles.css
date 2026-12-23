@@ -177,6 +177,14 @@ textarea {
   background: var(--red-deep);
 }
 
+.btn:disabled,
+.btn:disabled:hover,
+.btn:disabled:focus-visible {
+  opacity: 0.72;
+  cursor: wait;
+  transform: none;
+}
+
 .btn-ghost {
   background: transparent;
   border-color: var(--line);
@@ -650,10 +658,59 @@ tbody th {
   gap: 14px;
 }
 
+.inquiry-form {
+  position: relative;
+}
+
+.hp-field {
+  position: absolute;
+  left: -10000px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.human-check span {
+  display: block;
+}
+
 .form-note,
-.copy-status {
+.copy-status,
+.form-status,
+.form-fallback {
   color: var(--muted);
   font-size: 0.88rem;
+}
+
+.form-status {
+  min-height: 1.4em;
+  margin: 12px 0 8px;
+  font-weight: 700;
+}
+
+.form-status.is-success {
+  color: #166534;
+}
+
+.form-status.is-error {
+  color: var(--red);
+}
+
+.form-fallback {
+  margin: 0 0 12px;
+}
+
+.form-fallback a {
+  color: var(--muted);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.form-fallback a:hover,
+.form-fallback a:focus-visible {
+  color: var(--red);
 }
 
 .site-footer {

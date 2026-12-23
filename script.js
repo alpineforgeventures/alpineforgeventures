@@ -2,6 +2,13 @@
   const COVERAGE = 28.84;
   const PALLET_BOXES = 60;
   const EMAIL = "alpine@alpineforge.us";
+  const FORM_RESPONSE_URL = "https://docs.google.com/forms/d/e/1FAIpQLSe7QdVztyZdtsSluemJMc7SLQ7APVPrFzLWKs6b-g2p8GrQ0g/formResponse";
+  const MIN_FILL_MS = 3000;
+  const RATE_LIMIT_MS = 60000;
+  const RATE_LIMIT_KEY = "alpineForgeInquiryLastSubmit";
+  const PAGE_LOADED_AT = Date.now();
+  const EMAIL_PATTERN = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/;
+  const SUCCESS_MESSAGE = "Thank you — your inquiry has been sent to our team at Alpine Forge LLC.";
 
   const menuToggle = document.querySelector(".menu-toggle");
   const mobileNav = document.getElementById("mobile-nav");
@@ -12,8 +19,14 @@
   const calcWaste = document.getElementById("calc-waste");
   const calcInquire = document.getElementById("calc-inquire");
   const inquiryForm = document.getElementById("inquiry-form");
+  const inquirySubmit = document.getElementById("inquiry-submit");
+  const formStatus = document.getElementById("form-status");
+  const humanCheckLabel = document.getElementById("human-check-label");
+  const humanCheckInput = document.getElementById("field-human");
   const copyEmail = document.getElementById("copy-email");
   const copyStatus = document.getElementById("copy-status");
+  let humanCheckAnswer = 0;
+  let isSubmitting = false;
 
   function closeMenu() {
     if (!mobileNav || !menuToggle) return;
@@ -96,12 +109,12 @@
   function prefillFromKey(key) {
     if (key === "samples") {
       fillInquiry({
-        product: "Samples — both finishes",
+        product: "Both / General Inquiry",
         message: "I would like to request samples of Alpine Forge SPC flooring."
       });
     } else if (key === "wholesale") {
       fillInquiry({
-        product: "Wholesale / pallet quote",
+        product: "Both / General Inquiry",
         message: "I would like a wholesale quote for Alpine Forge SPC flooring."
       });
     } else if (key === "ae71") {
@@ -184,36 +197,167 @@
     }
   });
 
-  inquiryForm.addEventListener("submit", function (event) {
-    event.preventDefault();
-    const name = document.getElementById("field-name").value.trim();
-    const company = document.getElementById("field-company").value.trim();
-    const email = document.getElementById("field-email").value.trim();
-    const product = document.getElementById("field-product").value;
-    const sqft = document.getElementById("field-sqft").value.trim();
-    const message = document.getElementById("field-message").value.trim();
+  function setFormStatus(message, kind) {
+    formStatus.textContent = message || "";
+    formStatus.classList.remove("is-success", "is-error");
+    if (kind) formStatus.classList.add(kind);
+  }
 
-    if (!name || !email) {
-      inquiryForm.reportValidity();
+  function randomInt(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+  }
+
+  function refreshHumanCheck() {
+    const left = randomInt(2, 9);
+    const right = randomInt(2, 9);
+    humanCheckAnswer = left + right;
+    humanCheckLabel.textContent = "Spam protection: What is " + left + " + " + right + "?";
+    humanCheckInput.value = "";
+  }
+
+  function countUrls(text) {
+    const matches = String(text).match(/https?:\/\/|www\./gi);
+    return matches ? matches.length : 0;
+  }
+
+  function isValidPhone(phone) {
+    if (!phone) return true;
+    if (!/^[0-9+().\-\s]+$/.test(phone)) return false;
+    const digits = phone.replace(/\D/g, "");
+    return digits.length >= 7 && digits.length <= 15;
+  }
+
+  function lastSubmitAt() {
+    try {
+      return Number(localStorage.getItem(RATE_LIMIT_KEY) || 0);
+    } catch (error) {
+      return 0;
+    }
+  }
+
+  function rememberSubmit() {
+    try {
+      localStorage.setItem(RATE_LIMIT_KEY, String(Date.now()));
+    } catch (error) {
+      /* Ignore storage failures on locked-down browsers. */
+    }
+  }
+
+  function showSuccess() {
+    inquiryForm.reset();
+    refreshHumanCheck();
+    setFormStatus(SUCCESS_MESSAGE, "is-success");
+  }
+
+  function buildProjectDetails(company, message) {
+    if (!company) return message;
+    return "Company: " + company + "\n\n" + message;
+  }
+
+  inquiryForm.addEventListener("submit", async function (event) {
+    event.preventDefault();
+    if (isSubmitting) return;
+
+    const honeypot = document.getElementById("field-company-website").value.trim();
+    if (honeypot) {
+      rememberSubmit();
+      showSuccess();
       return;
     }
 
-    const subject = "Alpine Forge inquiry — " + product;
-    const body = [
-      "Name: " + name,
-      "Company: " + (company || "—"),
-      "Email: " + email,
-      "Product interest: " + product,
-      "Estimated sq ft: " + (sqft || "—"),
-      "",
-      message || "Please contact me about Alpine Forge SPC flooring."
-    ].join("\n");
+    const elapsed = Date.now() - PAGE_LOADED_AT;
+    if (elapsed < MIN_FILL_MS) {
+      setFormStatus("Please take a moment to review your inquiry, then submit again.", "is-error");
+      refreshHumanCheck();
+      return;
+    }
 
-    window.location.href =
-      "mailto:" + EMAIL +
-      "?subject=" + encodeURIComponent(subject) +
-      "&body=" + encodeURIComponent(body);
+    const sinceLast = Date.now() - lastSubmitAt();
+    if (lastSubmitAt() && sinceLast < RATE_LIMIT_MS) {
+      const waitSeconds = Math.ceil((RATE_LIMIT_MS - sinceLast) / 1000);
+      setFormStatus("Please wait " + waitSeconds + " seconds before sending another inquiry.", "is-error");
+      refreshHumanCheck();
+      return;
+    }
+
+    const name = document.getElementById("field-name").value.trim();
+    const company = document.getElementById("field-company").value.trim();
+    const email = document.getElementById("field-email").value.trim();
+    const phone = document.getElementById("field-phone").value.trim();
+    const product = document.getElementById("field-product").value;
+    const sqft = document.getElementById("field-sqft").value.trim();
+    const message = document.getElementById("field-message").value.trim();
+    const humanAnswer = humanCheckInput.value.trim();
+
+    if (!name) {
+      setFormStatus("Please enter your full name.", "is-error");
+      refreshHumanCheck();
+      return;
+    }
+
+    if (!EMAIL_PATTERN.test(email)) {
+      setFormStatus("Please enter a valid email address.", "is-error");
+      refreshHumanCheck();
+      return;
+    }
+
+    if (!isValidPhone(phone)) {
+      setFormStatus("Please enter a valid phone number, or leave that field blank.", "is-error");
+      refreshHumanCheck();
+      return;
+    }
+
+    if (message.length < 10) {
+      setFormStatus("Please include a project message of at least 10 characters.", "is-error");
+      refreshHumanCheck();
+      return;
+    }
+
+    if (countUrls(message) > 2) {
+      setFormStatus("Please remove extra links from your message and try again.", "is-error");
+      refreshHumanCheck();
+      return;
+    }
+
+    if (humanAnswer !== String(humanCheckAnswer)) {
+      setFormStatus("Please answer the spam protection question correctly.", "is-error");
+      refreshHumanCheck();
+      return;
+    }
+
+    const params = new URLSearchParams();
+    params.set("entry.22801744", name);
+    params.set("entry.960477303", email);
+    params.set("entry.372143973", phone);
+    params.set("entry.1133034362", product);
+    params.set("entry.497718264", sqft);
+    params.set("entry.687191733", buildProjectDetails(company, message));
+
+    isSubmitting = true;
+    inquirySubmit.disabled = true;
+    inquirySubmit.textContent = "Sending…";
+    setFormStatus("Sending your inquiry…");
+
+    try {
+      await fetch(FORM_RESPONSE_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+        body: params.toString()
+      });
+      rememberSubmit();
+      showSuccess();
+    } catch (error) {
+      setFormStatus("We could not send your inquiry just now. Please try again, or use the Google Forms link below.", "is-error");
+      refreshHumanCheck();
+    } finally {
+      isSubmitting = false;
+      inquirySubmit.disabled = false;
+      inquirySubmit.textContent = "Send inquiry";
+    }
   });
+
+  refreshHumanCheck();
 
   copyEmail.addEventListener("click", async function () {
     try {
