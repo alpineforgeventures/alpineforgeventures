@@ -336,6 +336,10 @@ h3 {
   padding: 16px 18px 18px;
 }
 
+.swatch-card figcaption {
+  border-bottom: 1px solid var(--line);
+}
+
 .swatch-card figcaption span,
 .sku {
   display: block;
