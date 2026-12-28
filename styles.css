@@ -297,14 +297,7 @@ h3 {
 }
 
 .hero-visual {
-  position: relative;
-  min-height: 560px;
-}
-
-.swatch-card {
-  position: absolute;
   margin: 0;
-  width: min(74%, 400px);
   background: var(--paper);
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -312,35 +305,25 @@ h3 {
   box-shadow: var(--shadow);
 }
 
-.swatch-ae71 {
-  top: 0;
-  left: 0;
-  z-index: 1;
-}
-
-.swatch-ae80 {
-  right: 0;
-  bottom: 0;
-  z-index: 2;
-}
-
-.swatch-card img,
+.hero-visual img,
 .product-media img {
   width: 100%;
-  height: 250px;
+  height: 360px;
   object-fit: cover;
 }
 
-.swatch-card figcaption,
+.hero-visual figcaption,
 .product-body {
   padding: 16px 18px 18px;
 }
 
-.swatch-card figcaption {
-  border-bottom: 1px solid var(--line);
+.hero-visual figcaption,
+.room-caption {
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 700;
 }
 
-.swatch-card figcaption span,
 .sku {
   display: block;
   color: var(--red);
@@ -428,14 +411,21 @@ h3 {
 .product-grid,
 .audience-grid,
 .contact-grid,
-.about-grid,
 .calc-layout {
   grid-template-columns: 1fr 1fr;
   align-items: start;
 }
 
+.about-copy {
+  max-width: 760px;
+}
+
+.about-copy p {
+  color: var(--muted);
+}
+
 .feature-grid {
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
 }
 
 .product-card,
@@ -655,7 +645,7 @@ tbody th {
   grid-template-columns: repeat(3, 1fr);
   gap: 18px;
   padding: 0;
-  margin: 40px 0 0;
+  margin: 0 0 32px;
   list-style: none;
 }
 
@@ -663,7 +653,17 @@ tbody th {
   background: var(--paper);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  padding: 24px;
+  padding: 20px;
+}
+
+.steps h3 {
+  font-size: 1.35rem;
+  margin-bottom: 8px;
+}
+
+.steps p {
+  margin: 0;
+  color: var(--muted);
 }
 
 .steps span {
@@ -908,26 +908,7 @@ tbody th {
     height: 240px;
   }
 
-  .hero-visual {
-    min-height: 0;
-    display: grid;
-    gap: 16px;
-  }
-
-  .swatch-card {
-    position: relative;
-    width: 100%;
-  }
-
-  .swatch-ae71,
-  .swatch-ae80 {
-    top: auto;
-    right: auto;
-    bottom: auto;
-    left: auto;
-  }
-
-  .swatch-card img,
+  .hero-visual img,
   .product-media img {
     height: 240px;
   }
