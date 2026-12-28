@@ -107,25 +107,20 @@
   }
 
   function prefillFromKey(key) {
-    if (key === "samples") {
+    if (key === "pricing" || key === "wholesale") {
       fillInquiry({
         product: "Both / General Inquiry",
-        message: "I would like to request samples of Alpine Forge SPC flooring."
-      });
-    } else if (key === "wholesale") {
-      fillInquiry({
-        product: "Both / General Inquiry",
-        message: "I would like a wholesale quote for Alpine Forge SPC flooring."
+        message: "I would like pricing for Alpine Forge SPC flooring, including carton and pallet quantities."
       });
     } else if (key === "ae71") {
       fillInquiry({
         product: "AE-71 Driftwood Oak",
-        message: "Please send an AE-71 Driftwood Oak sample and quote."
+        message: "Please send AE-71 Driftwood Oak pricing, including carton and pallet quantities."
       });
     } else if (key === "ae80") {
       fillInquiry({
         product: "AE-80 Warm Honey Oak",
-        message: "Please send an AE-80 Warm Honey Oak sample and quote."
+        message: "Please send AE-80 Warm Honey Oak pricing, including carton and pallet quantities."
       });
     }
   }
@@ -352,7 +347,7 @@
     } finally {
       isSubmitting = false;
       inquirySubmit.disabled = false;
-      inquirySubmit.textContent = "Send inquiry";
+      inquirySubmit.textContent = "Request a Pallet Quote";
     }
   });
 
