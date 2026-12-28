@@ -1,6 +1,6 @@
 # Alpine Forge LLC
 
-Static single-page website for Alpine Forge LLC, ready for GitHub Pages. Room photos in `assets/rooms/` are compressed WebP visualizations of the two oak finishes.
+Static single-page website for Alpine Forge LLC, ready for GitHub Pages. Room photos in `assets/rooms/` are compressed WebP renderings of the two oak finishes.
 
 ## Local preview
 
