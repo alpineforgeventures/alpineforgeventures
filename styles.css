@@ -372,6 +372,48 @@ h3 {
   margin-bottom: 40px;
 }
 
+.partnership-note {
+  margin: 16px 0 0;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.room-group + .room-group {
+  margin-top: 36px;
+}
+
+.room-group h3 {
+  margin-bottom: 16px;
+}
+
+.room-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.room-card {
+  margin: 0;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.room-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.room-card figcaption {
+  padding: 12px 16px 14px;
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
 .product-grid,
 .feature-grid,
 .audience-grid,
@@ -857,8 +899,13 @@ tbody th {
   .calc-layout,
   .footer-grid,
   .steps,
-  .form-row {
+  .form-row,
+  .room-grid {
     grid-template-columns: 1fr;
+  }
+
+  .room-card img {
+    height: 240px;
   }
 
   .hero-visual {
