@@ -1,7 +1,7 @@
 (function () {
   const COVERAGE = 28.84;
   const PALLET_BOXES = 60;
-  const EMAIL = "alpine@alpineforge.us";
+  const EMAIL = "afl.orders@aidcvt.com";
   const FORM_RESPONSE_URL = "https://docs.google.com/forms/d/e/1FAIpQLSe7QdVztyZdtsSluemJMc7SLQ7APVPrFzLWKs6b-g2p8GrQ0g/formResponse";
   const MIN_FILL_MS = 3000;
   const RATE_LIMIT_MS = 60000;
